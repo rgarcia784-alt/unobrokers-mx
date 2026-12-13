@@ -1,0 +1,77 @@
+name: Sincronizar propiedades de Tokko
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # todos los días 3:17 a.m. hora de Guadalajara
+  workflow_dispatch:        # botón para correrlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Descargar propiedades de Tokko
+        env:
+          TOKKO_API_KEY: ${{ secrets.TOKKO_API_KEY }}
+        run: |
+          mkdir -p data
+          node <<'EOF'
+          const fs = require('fs');
+          const key = process.env.TOKKO_API_KEY;
+          if (!key) { console.error('Falta TOKKO_API_KEY'); process.exit(1); }
+          (async () => {
+            let url = `https://www.tokkobroker.com/api/v1/property/?format=json&lang=es_ar&limit=50&key=${key}`;
+            const all = [];
+            while (url) {
+              const r = await fetch(url);
+              if (!r.ok) { console.error('Error Tokko', r.status); process.exit(1); }
+              const j = await r.json();
+              all.push(...(j.objects || []));
+              const next = j.meta && j.meta.next;
+              url = next ? (next.startsWith('http') ? next : 'https://www.tokkobroker.com' + next) : null;
+              if (url && !url.includes('key=')) url += `&key=${key}`;
+            }
+            const props = all.map(p => {
+              const op = (p.operations || [])[0] || {};
+              const pr = (op.prices || [])[0] || {};
+              const fotos = (p.photos || []);
+              const portada = fotos.find(f => f.is_front_cover) || fotos[0] || {};
+              return {
+                id: p.id,
+                codigo: p.reference_code || '',
+                titulo: p.publication_title || '',
+                tipo: (p.type && p.type.name) || '',
+                operacion: op.operation_type || '',
+                precio: pr.price || null,
+                moneda: pr.currency || 'MXN',
+                direccion: p.fake_address || p.address || '',
+                zona: (p.location && (p.location.full_location || p.location.name)) || '',
+                m2_construccion: p.roofed_surface || null,
+                m2_terreno: p.total_surface || null,
+                recamaras: p.suite_amount || p.room_amount || null,
+                banos: p.bathroom_amount || null,
+                foto: portada.image || '',
+                fotos: fotos.slice(0, 12).map(f => f.image),
+                actualizado: new Date().toISOString().slice(0, 10)
+              };
+            });
+            fs.writeFileSync('data/propiedades.json', JSON.stringify(props, null, 1));
+            console.log(`Listo: ${props.length} propiedades`);
+          })();
+          EOF
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "tokko-sync"
+          git config user.email "actions@github.com"
+          git add data/propiedades.json
+          git diff --cached --quiet || git commit -m "Actualizar propiedades desde Tokko"
+          git push
