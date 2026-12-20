@@ -35,7 +35,7 @@
 
     vender_casa: {
       titulo: "Vender mi casa",
-      texto: "Te ayudamos a vender tu casa en Guadalajara o Zapopan con valuación gratuita, respaldo legal y asesoría en ISR.",
+      texto: "Te ayudamos a vender tu casa en Guadalajara o Zapopan con valuación con IA por $999, respaldo legal y asesoría en ISR.",
       link: "vender-casa-guadalajara.html",
       wa: "Hola, me interesa vender mi casa en Guadalajara/Zapopan."
     },
