@@ -141,6 +141,12 @@ footer a{color:var(--gold2)}
 section{padding:54px 0}th,td{padding:10px 8px;font-size:15px}
 .wa-float{left:14px;right:14px;text-align:center}
 }
+.secnav{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:2px solid var(--gold)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.secnav .wrap::-webkit-scrollbar{display:none}
+.secnav a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.secnav a:hover,.secnav a:focus{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+main section[id]{scroll-margin-top:64px}
 </style>
 </head>
 <body>
@@ -165,6 +171,16 @@ section{padding:54px 0}th,td{padding:10px 8px;font-size:15px}
   <div class="hero-i"><img src="lope-de-vega-182-fachada.jpg" alt="Fachada de la torre Lope de Vega 182 en Arcos Vallarta, Guadalajara" width="1374" height="1400" fetchpriority="high"><small>Imagen ilustrativa</small></div>
  </div>
 </header>
+
+<nav class="secnav" aria-label="Secciones de la página"><div class="wrap">
+ <a href="#precios">Precios</a>
+ <a href="#tipos">Tipos de unidad</a>
+ <a href="#plan">Plan de pagos</a>
+ <a href="#calculadora">Calculadora</a>
+ <a href="#galeria">Galería</a>
+ <a href="#ubicacion">Ubicación</a>
+ <a href="#preguntas">Preguntas</a>
+</div></nav>
 
 <main>
 <section id="resumen"><div class="wrap">
