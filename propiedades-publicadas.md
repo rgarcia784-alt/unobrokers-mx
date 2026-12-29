@@ -71,6 +71,7 @@ Antes de crear una página nueva, revisar esta lista por REF o dirección para e
 | 63 | UHO12841909 | Casa 3 rec., Ricardo Güiraldes 5584, Vallarta Universidad, Zapopan (misma casa, ahora también en venta) | Venta | $7,750,000 MXN | `venta/casa-en-venta-vallarta-universidad-zapopan.html` | 2026-10-29 |
 | 64 | — | Depto 703 Torre A, Coordenada Central, Av. José Parres Arias 175, Zapopan (1 rec. + estudio, 2 baños) | Renta | $16,000 MXN con mantenimiento | `renta/departamento-coordenada-central-zapopan.html` (misma ficha que el 701, actualizada) | 2026-12-02 |
 | 65 | — | Casa de una planta, Paseo de la Primavera 224, Fracc. Rancho Contento, Zapopan (3 rec., 910 m² terreno) | Venta | $22,900,000 MXN | `venta/casa-en-venta-rancho-contento-zapopan.html` | 2026-12-02 |
+| 66 | — (no Tokko; sin exclusiva) | Local comercial completo, Av. Patria 615, Jardines de Guadalupe, Zapopan (641 m² constr., 600 m² terreno) | Renta | $195,000 MXN + IVA | `renta/local-comercial-renta-av-patria-zapopan.html` | 2026-12-28 |
 
 ## Cómo usar este archivo
 - Antes de pedirle a Claude una página nueva, busca la REF de Tokko (aparece como "REF. XXXXXXX" en la ficha) en la columna correspondiente.
