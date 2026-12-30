@@ -32,6 +32,7 @@
     document.querySelectorAll('a[href]').forEach(function(a){
       var h=a.getAttribute('href')||'';
       if(h.indexOf('wa.me/'+UNO_WA)>-1) a.setAttribute('href',h.replace('wa.me/'+UNO_WA,'wa.me/'+adv.wa));
+      else if(h.indexOf('phone='+UNO_WA)>-1) a.setAttribute('href',h.replace('phone='+UNO_WA,'phone='+adv.wa));
       else if(/^tel:\+?(52)?\s?33\s?3967\s?5255$/.test(h)) a.setAttribute('href','tel:+'+adv.wa);
     });
     // Teléfono escrito en el texto
@@ -58,7 +59,7 @@
         var v=x.nodeValue;
         if(/^\s*UNO\s*BROKERS\s*$/i.test(v)) v=v.replace(/UNO\s*BROKERS/i,adv.name);
         v=v.replace(/\s*·?\s*info\.unobrokers@gmail\.com/i,'');
-        v=v.replace(/\s*·\s*unobrokers\.com\.mx/i,'').replace(/UNO\s*BROKERS(?=\s*[·.])(?!\.com)/gi,adv.name).replace(/\s*·\s*Los Sueños Residencial/i,'');
+        v=v.replace(/\s*·\s*unobrokers\.com\.mx/i,'').replace(/UNO\s*BROKERS(?=\s*[·.®])(?!\.com)/gi,adv.name).replace(/\s*·\s*Los Sueños Residencial/i,'');
         if(v!==x.nodeValue) x.nodeValue=v;
       });
       if(!/\d{2}\s\d{4}\s\d{4}/.test(ft.innerText)){
@@ -73,8 +74,8 @@
     personalizar();
     // WhatsApp que la propia página arma al momento del clic
     document.addEventListener('click',function(e){
-      var a=e.target.closest&&e.target.closest('a[href*="wa.me/'+UNO_WA+'"]');
-      if(a) a.setAttribute('href',a.getAttribute('href').replace('wa.me/'+UNO_WA,'wa.me/'+adv.wa));
+      var a=e.target.closest&&e.target.closest('a[href*="'+UNO_WA+'"]');
+      if(a) a.setAttribute('href',a.getAttribute('href').replace('wa.me/'+UNO_WA,'wa.me/'+adv.wa).replace('phone='+UNO_WA,'phone='+adv.wa));
     },true);
   }
 
