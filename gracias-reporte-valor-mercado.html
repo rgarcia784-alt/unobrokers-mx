@@ -108,13 +108,13 @@ p.lead,p.note,div.steps > ol > li{font-weight:500!important}
       <li>Revisamos tus datos y fotos, y si hace falta algo te escribimos.</li>
       <li>Preparamos tu reporte de valor con comparables de la zona.</li>
       <li>Te la enviamos en PDF a tu correo y WhatsApp en 48 horas hábiles.</li>
-      <li>Si después deciden vender con UNO Brokers, les bonificamos los $990.</li>
+      <li>Si después deciden vender con UNO Brokers, les bonificamos los $999.</li>
     </ol>
   </div>
 </main>
 <script>
 (function(){
-  try { if (!sessionStorage.getItem('rvm_purchase')) { fbq('track','Purchase',{value:990,currency:'MXN',content_name:'reporte_valor_mercado'}); gtag('event','purchase',{value:990,currency:'MXN',items:[{item_name:'Reporte de valor de mercado'}]}); sessionStorage.setItem('rvm_purchase','1'); } } catch(e) {}
+  try { if (!sessionStorage.getItem('rvm_purchase')) { fbq('track','Purchase',{value:999,currency:'MXN',content_name:'reporte_valor_mercado'}); gtag('event','purchase',{value:999,currency:'MXN',items:[{item_name:'Reporte de valor de mercado'}]}); sessionStorage.setItem('rvm_purchase','1'); } } catch(e) {}
   var $ = function(id){ return document.getElementById(id) };
   $('f').addEventListener('submit', function(e){
     e.preventDefault();
@@ -124,7 +124,7 @@ p.lead,p.note,div.steps > ol > li{font-weight:500!important}
     }
     err.style.display = 'none';
     var v = function(id){ return $(id).value.trim() || '—' };
-    var txt = 'Hola, ya pagué el REPORTE DE VALOR DE MERCADO ($990). Estos son los datos:\n' +
+    var txt = 'Hola, ya pagué el REPORTE DE VALOR DE MERCADO ($999). Estos son los datos:\n' +
       '• Nombre: ' + v('nombre') + '\n• Correo: ' + v('correo') + '\n' +
       '• Tipo: ' + v('tipo') + '\n• Ciudad: ' + v('ciudad') + '\n• Dirección: ' + v('direccion') + '\n' +
       '• Terreno: ' + v('mt') + ' m² · Construcción: ' + v('mc') + ' m²\n' +
