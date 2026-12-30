@@ -41,7 +41,7 @@
     lista.forEach(function(x){ x.nodeValue=x.nodeValue.replace(re,function(m){ return /^\+52/.test(m)?'+52 '+tel:tel; }); });
     // Pie: fuera la presentación de UNO Brokers; queda el Aviso de privacidad
     var ft=document.querySelector('footer');
-    if(ft){
+    if(ft && !window.__maSuave){ // __maSuave: páginas de desarrollos; el pie conserva la leyenda de comercialización
       ft.querySelectorAll('.ub-footlinks, .authority, address').forEach(function(el){ el.style.display='none'; });
       ft.querySelectorAll('p').forEach(function(p){
         if(/desde 1995|30 años|Prolongaci[oó]n Av\. Vallarta/i.test(p.textContent) && !/Aviso de Privacidad/i.test(p.textContent)){ p.style.display='none'; }
@@ -131,6 +131,7 @@
     };
   }
   function boton(){
+    if(document.querySelector('[data-open-share],#shareBtn')) return; // la página ya trae su propio botón de compartir
     var b=document.createElement('button'); b.type='button'; b.id='maFab';
     b.textContent='📤 Compartir con mis datos';
     b.style.cssText='position:fixed;left:16px;bottom:84px;z-index:9990;padding:11px 16px;font-size:15px;font-weight:700;border-radius:999px;border:2px solid #c9a24b;background:#0c1f3d;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
