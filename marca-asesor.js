@@ -32,7 +32,7 @@
     document.querySelectorAll('a[href]').forEach(function(a){
       var h=a.getAttribute('href')||'';
       if(h.indexOf('wa.me/'+UNO_WA)>-1) a.setAttribute('href',h.replace('wa.me/'+UNO_WA,'wa.me/'+adv.wa));
-      else if(h.indexOf('tel:+'+UNO_WA)===0) a.setAttribute('href','tel:+'+adv.wa);
+      else if(/^tel:\+?(52)?\s?33\s?3967\s?5255$/.test(h)) a.setAttribute('href','tel:+'+adv.wa);
     });
     // Teléfono escrito en el texto
     var re=/(\+52\s*)?33\s?3967\s?5255/g, tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), t, lista=[];
