@@ -296,5 +296,6 @@ var on=false;b.addEventListener('click',function(){if(on){speechSynthesis.cancel
 var u=new SpeechSynthesisUtterance(document.getElementById('contenido').innerText.replace(/[^\S\n]+/g,' '));u.lang='es-MX';u.rate=1;
 u.onend=function(){on=false;b.textContent='▶ Escuchar';};speechSynthesis.speak(u);on=true;b.textContent='■ Detener';});})();
 </script>
+<script src="/escuchar.js?v=2" defer></script>
 </body>
 </html>
