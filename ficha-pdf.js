@@ -2,7 +2,9 @@
    Uso: <script type="application/json" id="fichaData">{...}</script>
         <button data-ficha>Descargar ficha PDF</button>
         <script src="/ficha-pdf.js?v=1" defer></script>
-   Si el link trae ?a=Nombre&w=3312345678, la ficha sale con los datos del asesor. */
+   Si el link trae ?a=Nombre&w=3312345678, la ficha sale con los datos del asesor.
+   Si no trae datos, al descargar se le piden su nombre y WhatsApp (se recuerdan en su celular);
+   solo sale con datos de UNO Brokers si el asesor elige esa opción. */
 (function(){
   var JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
   var D;
@@ -21,6 +23,46 @@
     var qs=new URLSearchParams(location.search), qn=cleanName(qs.get('a')), qw=cleanPhone(qs.get('w'));
     if(qn && qw) adv={name:qn, wa:qw, personal:true};
   }catch(e){}
+  var desdeLink = adv.personal;
+  var UNO = {name:'UNO Brokers', wa:'523339675255', personal:false};
+  function guardados(){
+    try{ var s=JSON.parse(localStorage.getItem('uno_asesor')||'null'); if(s) return {n:cleanName(s.n)||'', w:s.w||''}; }catch(e){}
+    return {n:'', w:''};
+  }
+  function pedirDatos(cb){
+    var g=guardados(), prev=document.activeElement;
+    var ov=document.createElement('div');
+    ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Datos para tu ficha');
+    ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(12,31,61,.78);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+    var st='width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #9aa5b5;border-radius:8px;margin:4px 0 12px;color:#1e242e;background:#fff';
+    ov.innerHTML='<div style="background:#fff;color:#1e242e;max-width:400px;width:100%;border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.4)">'+
+      '<h2 style="margin:0 0 6px;font-size:20px;color:#0c1f3d">Tu ficha con tus datos</h2>'+
+      '<p style="margin:0 0 14px;font-size:15px;line-height:1.45;color:#2b3442">Escribe tu nombre y tu WhatsApp. La ficha saldrá con tus datos de contacto para que se la envíes a tus clientes.</p>'+
+      '<label style="font-size:14px;font-weight:600;color:#0c1f3d">Tu nombre</label><input id="fpN" type="text" autocomplete="name" maxlength="40" style="'+st+'">'+
+      '<label style="font-size:14px;font-weight:600;color:#0c1f3d">Tu WhatsApp (10 dígitos)</label><input id="fpW" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="33 1234 5678" style="'+st+'">'+
+      '<p id="fpE" hidden style="margin:-4px 0 10px;font-size:14px;color:#b3261e;font-weight:600"></p>'+
+      '<button type="button" id="fpOk" style="width:100%;padding:14px;font-size:16px;font-weight:700;border:0;border-radius:10px;background:#c9a24b;color:#0c1f3d;cursor:pointer">Descargar mi ficha</button>'+
+      '<button type="button" id="fpUno" style="width:100%;margin-top:10px;padding:12px;font-size:15px;border:1.5px solid #0c1f3d;border-radius:10px;background:#fff;color:#0c1f3d;cursor:pointer">Descargar con datos de UNO Brokers</button>'+
+      '<button type="button" id="fpX" style="width:100%;margin-top:6px;padding:10px;font-size:14px;border:0;background:none;color:#4a5565;cursor:pointer;text-decoration:underline">Cancelar</button></div>';
+    document.body.appendChild(ov); document.body.style.overflow='hidden';
+    var n=ov.querySelector('#fpN'), w=ov.querySelector('#fpW'), e=ov.querySelector('#fpE');
+    n.value=g.n; w.value=g.w; (g.n?w:n).focus();
+    function cerrar(){ document.removeEventListener('keydown',key); ov.remove(); document.body.style.overflow=''; if(prev&&prev.focus) prev.focus(); }
+    function key(ev){ if(ev.key==='Escape') cerrar(); }
+    document.addEventListener('keydown',key);
+    ov.querySelector('#fpX').onclick=cerrar;
+    ov.addEventListener('click',function(ev){ if(ev.target===ov) cerrar(); });
+    ov.querySelector('#fpUno').onclick=function(){ adv=UNO; cerrar(); cb(); };
+    function ok(){
+      var nn=cleanName(n.value), ww=cleanPhone(w.value);
+      if(!nn){ e.textContent='Escribe tu nombre.'; e.hidden=false; n.focus(); return; }
+      if(!ww){ e.textContent='Escribe tu WhatsApp con 10 dígitos, por ejemplo 33 1234 5678.'; e.hidden=false; w.focus(); return; }
+      try{ localStorage.setItem('uno_asesor', JSON.stringify({n:nn, w:w.value})); }catch(x){}
+      adv={name:nn, wa:ww, personal:true}; cerrar(); cb();
+    }
+    ov.querySelector('#fpOk').onclick=ok;
+    [n,w].forEach(function(i){ i.addEventListener('keydown',function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); ok(); } }); });
+  }
   function telFmt(wa){ var l=wa.slice(2); return l.slice(0,2)+' '+l.slice(2,6)+' '+l.slice(6); }
 
   function loadScript(src){
@@ -137,7 +179,7 @@
       doc.text('Informes y visitas: ' + adv.name, M+6, fy+8);
       doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(227,205,154);
       doc.text('WhatsApp ' + telFmt(adv.wa), M+6, fy+14.5);
-      var link=location.origin+location.pathname+(adv.personal?location.search:'');
+      var link=location.origin+location.pathname+(adv.personal?(desdeLink?location.search:'?a='+encodeURIComponent(adv.name)+'&w='+adv.wa.slice(2)):'');
       if(location.protocol==='file:') link=D.url;
       doc.setTextColor(255,255,255); doc.setFontSize(9);
       doc.textWithLink('Ver todas las fotos y detalles  ›', W-M-6, fy+11.5, {align:'right', url:link});
@@ -155,6 +197,6 @@
   }
 
   document.querySelectorAll('[data-ficha]').forEach(function(b){
-    b.addEventListener('click', function(e){ e.preventDefault(); generar(b); });
+    b.addEventListener('click', function(e){ e.preventDefault(); if(desdeLink){ generar(b); } else { pedirDatos(function(){ generar(b); }); } });
   });
 })();
