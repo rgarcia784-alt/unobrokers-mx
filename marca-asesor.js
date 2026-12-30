@@ -42,7 +42,7 @@
     // Pie: fuera la presentación de UNO Brokers; queda el Aviso de privacidad
     var ft=document.querySelector('footer');
     if(ft){
-      ft.querySelectorAll('.ub-footlinks, .authority').forEach(function(el){ el.style.display='none'; });
+      ft.querySelectorAll('.ub-footlinks, .authority, address').forEach(function(el){ el.style.display='none'; });
       ft.querySelectorAll('p').forEach(function(p){
         if(/desde 1995|30 años|Prolongaci[oó]n Av\. Vallarta/i.test(p.textContent) && !/Aviso de Privacidad/i.test(p.textContent)){ p.style.display='none'; }
       });
@@ -59,7 +59,7 @@
         var v=x.nodeValue;
         if(/^\s*UNO\s*BROKERS\s*$/i.test(v)) v=v.replace(/UNO\s*BROKERS/i,adv.name);
         v=v.replace(/\s*·?\s*info\.unobrokers@gmail\.com/i,'');
-        v=v.replace(/\s*·\s*unobrokers\.com\.mx/i,'').replace(/UNO\s*BROKERS(?=\s*[·.®])(?!\.com)/gi,adv.name).replace(/\s*·\s*Los Sueños Residencial/i,'');
+        v=v.replace(/\s*·\s*Inmobiliaria en Guadalajara y Zapopan( desde 1995)?/i,'').replace(/\s*·\s*unobrokers\.com\.mx/i,'').replace(/UNO\s*BROKERS(?=\s*[·.®])(?!\.com)/gi,adv.name).replace(/\s*·\s*Los Sueños Residencial/i,'');
         if(v!==x.nodeValue) x.nodeValue=v;
       });
       if(!/\d{2}\s\d{4}\s\d{4}/.test(ft.innerText)){
