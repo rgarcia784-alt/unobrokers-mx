@@ -26,6 +26,7 @@
     document.querySelectorAll('header .brand, header .logo, header .logo-main, nav .logo, footer .brand, #footerName, #footerBrand').forEach(function(el){
       if(/uno\s*brokers/i.test(el.textContent)){ el.textContent=adv.name; if(el.tagName==='A'){ el.setAttribute('href',here); } }
     });
+    document.querySelectorAll('a[href^="mailto:info.unobrokers"]').forEach(function(el){ el.style.display='none'; });
     document.querySelectorAll('header .logo-sub').forEach(function(el){ el.style.display='none'; });
     // Teléfono y WhatsApp: ligas
     document.querySelectorAll('a[href]').forEach(function(a){
@@ -56,6 +57,7 @@
       fl.forEach(function(x){
         var v=x.nodeValue;
         if(/^\s*UNO\s*BROKERS\s*$/i.test(v)) v=v.replace(/UNO\s*BROKERS/i,adv.name);
+        v=v.replace(/\s*·?\s*info\.unobrokers@gmail\.com/i,'');
         v=v.replace(/\s*·\s*unobrokers\.com\.mx/i,'').replace(/UNO\s*BROKERS(?=\s*[·.])(?!\.com)/gi,adv.name).replace(/\s*·\s*Los Sueños Residencial/i,'');
         if(v!==x.nodeValue) x.nodeValue=v;
       });
