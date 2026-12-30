@@ -1329,5 +1329,7 @@ document.querySelectorAll('.filtros button').forEach(function(b){b.addEventListe
 document.querySelectorAll('.filtros button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var f=b.dataset.f;
 document.querySelectorAll('.p-card').forEach(function(c){c.style.display=(f==='todos'||c.dataset.tipo===f)?'':'none'});})});
 </script>
+<style>#ub-listen{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}</style>
+<script src="/escuchar.js?v=2" defer></script>
 </body>
 </html>
