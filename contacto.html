@@ -151,8 +151,21 @@ footer{background:var(--navy-deep);color:#c9d3e0;padding:1.8rem 0;font-size:.92r
 <input type="tel" id="w" name="WhatsApp" autocomplete="tel" inputmode="tel" required>
 <label for="e">Tu correo <span class="opt">(opcional)</span></label>
 <input type="email" id="e" name="Correo" autocomplete="email">
-<label for="z">Zona, colonia o propiedad <span class="opt">(opcional)</span></label>
-<input type="text" id="z" name="Zona o propiedad">
+<label for="ci">Ciudad</label>
+<select id="ci" name="Ciudad" required>
+<option value="" disabled selected>Elige una ciudad</option>
+<option>Zapopan</option>
+<option>Guadalajara</option>
+<option>Tlajomulco</option>
+<option>Tlaquepaque</option>
+<option>Tonalá</option>
+<option>El Salto</option>
+<option>Ciudad de México</option>
+<option>Riviera Nayarit</option>
+<option>Otra ciudad</option>
+</select>
+<label for="z">Alcaldía, municipio o colonia <span class="opt">(opcional)</span></label>
+<input type="text" id="z" name="Alcaldía o colonia">
 <label for="p">Presupuesto o renta esperada <span class="opt">(opcional)</span></label>
 <input type="text" id="p" name="Presupuesto o renta esperada">
 <label for="c">Comentarios <span class="opt">(opcional)</span></label>
