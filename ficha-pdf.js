@@ -25,6 +25,23 @@
   }catch(e){}
   var desdeLink = adv.personal;
   var UNO = {name:'UNO Brokers', wa:'523339675255', personal:false};
+  // Con liga de asesor: encabezado y pie salen con los datos del asesor (queda solo el Aviso de privacidad)
+  if(desdeLink){ try{
+    var here=location.pathname+location.search;
+    document.querySelectorAll('header .brand, footer .brand').forEach(function(el){ el.textContent=adv.name; el.setAttribute('href',here); el.setAttribute('aria-label',adv.name); });
+    document.title=document.title.replace(/UNO Brokers/g,adv.name);
+    var ft=document.querySelector('footer');
+    if(ft){
+      var tel=adv.wa.slice(2), telTxt=tel.slice(0,2)+' '+tel.slice(2,6)+' '+tel.slice(6);
+      ft.querySelectorAll('p').forEach(function(p){
+        var t=p.textContent;
+        if(p.classList.contains('ub-footlinks') || /desde 1995/.test(t)){ p.style.display='none'; }
+        else if(/Tel\./.test(t)){
+          p.innerHTML='Tel. <a href="tel:+'+adv.wa+'">'+telTxt+'</a> · <a href="https://unobrokers.com.mx/aviso-de-privacidad.html">Aviso de privacidad</a>';
+        }
+      });
+    }
+  }catch(e){} }
   function guardados(){
     try{ var s=JSON.parse(localStorage.getItem('uno_asesor')||'null'); if(s) return {n:cleanName(s.n)||'', w:s.w||''}; }catch(e){}
     return {n:'', w:''};
